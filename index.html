@@ -202,6 +202,16 @@
         .feedback.visible {
             display: block;
         }
+        .feedback.sucesso {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .feedback.erro {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
         .footer {
             margin-top: 20px;
             font-size: 0.85rem;
@@ -584,18 +594,20 @@
     }
 
     // ----------------------------------------------------------------
-    // ENVIO PARA PLANILHA (Google Apps Script)
+    // ENVIO PARA PLANILHA (Google Apps Script) - VERSÃO CORRIGIDA
     // ----------------------------------------------------------------
     function enviarRespostas() {
         const turma = document.getElementById('selectTurma').value;
         const nome = document.getElementById('selectNome').value;
         const ra = document.getElementById('spanRA').textContent;
+        const email = document.getElementById('spanEmail').textContent;
 
         if (!turma || !nome) {
             alert('Por favor, selecione sua turma e nome antes de enviar.');
             return;
         }
 
+        // Coleta respostas
         const respostas = [];
         questoes.forEach((q, idx) => {
             if (q.tipo === 'multipla') {
@@ -607,30 +619,46 @@
             }
         });
 
+        // Prepara dados para envio
         const payload = {
             turma: turma,
             nome: nome,
             ra: ra,
+            email: email,
             respostas: respostas
         };
 
         // ATENÇÃO: Substitua pela URL do seu Apps Script
         const scriptURL = 'https://script.google.com/macros/s/AKfycbzz0tyjrrvmMGqAPZVz1K6KUrTkHIPiE7e4bUv6GeBkXHAfUKtWTY7Ro_OSED_mNwxa/exec';
 
+        // Feedback visual de carregamento
+        const feedback = document.getElementById('feedback');
+        feedback.textContent = '⏳ Enviando respostas...';
+        feedback.className = 'feedback visible';
+        feedback.style.background = '#cce5ff';
+        feedback.style.color = '#004085';
+
         fetch(scriptURL, {
             method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 
+                'Content-Type': 'application/json'
+            },
             body: JSON.stringify(payload)
         })
-        .then(() => {
-            document.getElementById('feedback').textContent = '✅ Respostas enviadas com sucesso! (Verifique a planilha)';
-            document.getElementById('feedback').className = 'feedback visible';
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                feedback.textContent = '✅ Respostas enviadas com sucesso! (Verifique a planilha)';
+                feedback.className = 'feedback visible sucesso';
+            } else {
+                feedback.textContent = '❌ Erro ao enviar: ' + (data.error || 'Tente novamente.');
+                feedback.className = 'feedback visible erro';
+            }
         })
         .catch(error => {
-            console.error('Erro:', error);
-            document.getElementById('feedback').textContent = '❌ Erro ao enviar. Tente novamente.';
-            document.getElementById('feedback').className = 'feedback visible';
+            console.error('Erro detalhado:', error);
+            feedback.textContent = '❌ Erro ao enviar. Verifique sua conexão e tente novamente.';
+            feedback.className = 'feedback visible erro';
         });
     }
 
@@ -638,45 +666,5 @@
     renderQuestoes();
 </script>
 
-<!-- ============================================================
-     APPS SCRIPT - Cole no editor de scripts da planilha
-     ============================================================
-function doPost(e) {
-  try {
-    const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-    const data = JSON.parse(e.postData.contents);
-    const turma = data.turma;
-    const nome = data.nome;
-    const ra = data.ra;
-    const respostas = data.respostas;
-
-    const gabarito = [2, 1, 2, 1, 2, 1, null, 2, null, null];
-
-    const now = new Date();
-    const row = sheet.getLastRow() + 1;
-    const valores = [now, turma, nome, ra, ...respostas];
-    sheet.getRange(row, 1, 1, valores.length).setValues([valores]);
-
-    for (let i = 0; i < 7; i++) {
-      const respostaAluno = respostas[i];
-      const correta = gabarito[i];
-      if (respostaAluno !== '' && correta !== null) {
-        const cell = sheet.getRange(row, 5 + i);
-        if (parseInt(respostaAluno) === correta) {
-          cell.setBackground('#4a86e8');
-        } else {
-          cell.setBackground('#e06666');
-        }
-      }
-    }
-
-    return ContentService.createTextOutput(JSON.stringify({ success: true }))
-      .setMimeType(ContentService.MimeType.JSON);
-  } catch (error) {
-    return ContentService.createTextOutput(JSON.stringify({ success: false, error: error.toString() }))
-      .setMimeType(ContentService.MimeType.JSON);
-  }
-}
--->
 </body>
 </html>
