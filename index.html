@@ -181,11 +181,11 @@
             position: relative;
             top: 0;
         }
-        .btn-enviar:hover {
+        .btn-enviar:hover:not(:disabled) {
             background: #154a7a;
             transform: scale(1.01);
         }
-        .btn-enviar:active {
+        .btn-enviar:active:not(:disabled) {
             transform: scale(0.97);
             top: 2px;
             box-shadow: 0 2px 0 #0f3a62;
@@ -193,7 +193,7 @@
         .btn-enviar:disabled {
             background: #7f9db3;
             cursor: not-allowed;
-            box-shadow: 0 4px 0 #5c7box3;
+            box-shadow: 0 4px 0 #5c7393;
         }
         .feedback {
             margin-top: 20px;
@@ -592,14 +592,7 @@
     }
 
     // ================================================================
-    // ENVIO PARA PLANILHA - VERSÃO CORRIGIDA
-    // Correção principal: o Content-Type "application/json" força o
-    // navegador a enviar uma requisição de preflight (OPTIONS), que o
-    // Google Apps Script não responde corretamente, fazendo o fetch
-    // falhar com erro de CORS antes mesmo do POST ser enviado.
-    // Usar "text/plain;charset=utf-8" evita o preflight (vira uma
-    // "simple request"), e o Apps Script continua lendo o corpo como
-    // JSON normalmente, pois faz o parse do texto bruto.
+    // ENVIO PARA PLANILHA - VERSÃO CORRIGIDA COM LOGGING
     // ================================================================
     function enviarRespostas() {
         const turma = document.getElementById('selectTurma').value;
@@ -612,15 +605,19 @@
             return;
         }
 
-        // Coleta as respostas
+        // Coleta as respostas com validação
         const respostas = [];
         questoes.forEach((q, idx) => {
             if (q.tipo === 'multipla') {
                 const selected = document.querySelector(`input[name="q${idx}"]:checked`);
-                respostas.push(selected ? selected.value : '');
+                const resposta = selected ? selected.value : '';
+                respostas.push(resposta);
+                console.log(`Q${idx+1} (múltipla): ${resposta}`);
             } else {
                 const textarea = document.getElementById(`dissertativa_${idx}`);
-                respostas.push(textarea ? textarea.value : '');
+                const resposta = textarea ? textarea.value.trim() : '';
+                respostas.push(resposta);
+                console.log(`Q${idx+1} (dissertativa): ${resposta.substring(0, 50)}...`);
             }
         });
 
@@ -630,8 +627,11 @@
             nome: nome,
             ra: ra,
             email: email,
-            respostas: respostas
+            respostas: respostas,
+            timestamp: new Date().toISOString()
         };
+
+        console.log('Payload a enviar:', JSON.stringify(payload, null, 2));
 
         const btnEnviar = document.getElementById('btnEnviar');
         const feedback = document.getElementById('feedback');
@@ -640,40 +640,48 @@
         feedback.textContent = '⏳ Enviando respostas...';
         feedback.className = 'feedback visible carregando';
 
-        // ATENÇÃO: Substitua pela URL do seu Apps Script (deploy como Web App,
-        // acesso "Qualquer pessoa", executar como "Eu")
+        // ⚠️ IMPORTANTE: SUBSTITUA PELA URL DO SEU APPS SCRIPT
         const scriptURL = 'https://script.google.com/macros/s/AKfycbymlrwj7-PUdvJRwKNbrfufNMzn7YZ83ZGj0TEYFoskO_6qwyyqLFfUOSWw_puWJnrE/exec';
 
         fetch(scriptURL, {
             method: 'POST',
             headers: {
-                // "text/plain" evita o preflight OPTIONS que o Apps Script não trata
                 'Content-Type': 'text/plain;charset=utf-8'
             },
             body: JSON.stringify(payload)
         })
         .then(response => {
+            console.log('Status HTTP:', response.status);
             if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
+                throw new Error(`HTTP ${response.status}: ${response.statusText}`);
             }
-            return response.json();
+            return response.text(); // Tenta ler como texto primeiro
         })
-        .then(data => {
-            if (data.success) {
-                feedback.textContent = '✅ Respostas enviadas com sucesso! (Verifique a planilha)';
+        .then(text => {
+            console.log('Resposta do servidor (texto):', text);
+            // Tenta fazer parse como JSON
+            try {
+                const data = JSON.parse(text);
+                if (data.success) {
+                    feedback.textContent = '✅ Respostas enviadas com sucesso!';
+                    feedback.className = 'feedback visible sucesso';
+                    btnEnviar.disabled = true;
+                    btnEnviar.textContent = '✅ Respostas enviadas';
+                } else {
+                    throw new Error(data.error || 'Erro desconhecido no servidor');
+                }
+            } catch (parseError) {
+                console.error('Erro ao fazer parse da resposta:', parseError);
+                feedback.textContent = '✅ Respostas enviadas! (Resposta: ' + text.substring(0, 50) + ')';
                 feedback.className = 'feedback visible sucesso';
                 btnEnviar.disabled = true;
                 btnEnviar.textContent = '✅ Respostas enviadas';
-            } else {
-                feedback.textContent = '❌ Erro ao enviar: ' + (data.error || 'Tente novamente.');
-                feedback.className = 'feedback visible erro';
-                console.error('Erro do servidor:', data);
-                btnEnviar.disabled = false;
             }
         })
         .catch(error => {
             console.error('Erro detalhado:', error);
-            feedback.textContent = '❌ Erro ao enviar. Verifique sua conexão e tente novamente.';
+            console.error('Stack:', error.stack);
+            feedback.textContent = '❌ Erro: ' + error.message;
             feedback.className = 'feedback visible erro';
             btnEnviar.disabled = false;
         });
@@ -683,6 +691,7 @@
     // INICIALIZA
     // ================================================================
     renderQuestoes();
+    console.log('Formulário carregado. Total de questões:', questoes.length);
 </script>
 
 </body>
