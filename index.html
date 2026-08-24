@@ -194,7 +194,6 @@
             margin-top: 20px;
             padding: 14px;
             border-radius: 16px;
-            background: #d4e2f5;
             text-align: center;
             font-weight: 500;
             display: none;
@@ -211,6 +210,11 @@
             background: #f8d7da;
             color: #721c24;
             border: 1px solid #f5c6cb;
+        }
+        .feedback.carregando {
+            background: #cce5ff;
+            color: #004085;
+            border: 1px solid #b8daff;
         }
         .footer {
             margin-top: 20px;
@@ -280,9 +284,9 @@
 </div>
 
 <script>
-    // ----------------------------------------------------------------
+    // ================================================================
     // BASE DE DADOS DOS ALUNOS (conforme planilhas fornecidas)
-    // ----------------------------------------------------------------
+    // ================================================================
     const alunosPorTurma = {
         "6°Ano A": [
             { nome: "ANA CHRYSTINA TIEKO DA PAIXAO", ra: "115865039", dig: "5", email: "00001158650395SP@al.educacao.sp.gov.br" },
@@ -377,12 +381,10 @@
         ]
     };
 
-    // ----------------------------------------------------------------
+    // ================================================================
     // QUESTÕES (10 questões: 7 múltipla escolha + 3 dissertativas)
-    // Aulas 1 a 10 do 3º bimestre (conforme guia priorizado)
-    // ----------------------------------------------------------------
+    // ================================================================
     const questoes = [
-        // Aula 1: Teoria celular (AE5)
         {
             tipo: "multipla",
             aula: 1,
@@ -396,7 +398,6 @@
             ],
             correta: 2
         },
-        // Aula 2: Desenvolvimento da microscopia (AE5)
         {
             tipo: "multipla",
             aula: 2,
@@ -410,7 +411,6 @@
             ],
             correta: 1
         },
-        // Aula 3: Introdução à estrutura celular (AE5)
         {
             tipo: "multipla",
             aula: 3,
@@ -424,7 +424,6 @@
             ],
             correta: 2
         },
-        // Aula 4: Seres eucariontes e procariontes (AE5)
         {
             tipo: "multipla",
             aula: 4,
@@ -438,7 +437,6 @@
             ],
             correta: 1
         },
-        // Aula 5: Célula animal (AE5)
         {
             tipo: "multipla",
             aula: 5,
@@ -452,7 +450,6 @@
             ],
             correta: 2
         },
-        // Aula 6: Célula vegetal (AE5)
         {
             tipo: "multipla",
             aula: 6,
@@ -466,14 +463,12 @@
             ],
             correta: 1
         },
-        // Aula 7 e 8: Construção de modelo celular (AE5) – dissertativa
         {
             tipo: "dissertativa",
             aula: 7,
             enunciado: 'Após construir um modelo tridimensional de uma célula vegetal, explique a função de cada uma das seguintes estruturas: membrana plasmática, cloroplasto e núcleo. Justifique a importância de cada uma para o funcionamento da célula.',
             imagem: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Plant_cell_structure-en.svg/400px-Plant_cell_structure-en.svg.png'
         },
-        // Aula 9: Bactérias (AE5)
         {
             tipo: "multipla",
             aula: 9,
@@ -487,14 +482,12 @@
             ],
             correta: 2
         },
-        // Aula 10: Fungos (AE5) – dissertativa
         {
             tipo: "dissertativa",
             aula: 10,
             enunciado: 'Os fungos são organismos eucariontes, unicelulares ou pluricelulares. Descreva duas funções ecológicas importantes dos fungos no ambiente e como eles se relacionam com outros seres vivos.',
             imagem: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Fungi_collage.jpg/400px-Fungi_collage.jpg'
         },
-        // Aula extra (protozoários) – dissertativa
         {
             tipo: "dissertativa",
             aula: 11,
@@ -503,9 +496,9 @@
         }
     ];
 
-    // ----------------------------------------------------------------
+    // ================================================================
     // RENDERIZA QUESTÕES
-    // ----------------------------------------------------------------
+    // ================================================================
     function renderQuestoes() {
         const container = document.getElementById('questoesContainer');
         container.innerHTML = '';
@@ -537,9 +530,9 @@
         });
     }
 
-    // ----------------------------------------------------------------
-    // FUNÇÃO PARA SELECIONAR ALTERNATIVA (efeito visual)
-    // ----------------------------------------------------------------
+    // ================================================================
+    // FUNÇÃO PARA SELECIONAR ALTERNATIVA
+    // ================================================================
     function selecionarAlternativa(questaoIndex, alternativaIndex) {
         const container = document.getElementById(`alternativas_${questaoIndex}`);
         if (!container) return;
@@ -559,9 +552,9 @@
         }
     }
 
-    // ----------------------------------------------------------------
+    // ================================================================
     // FUNÇÕES DE CARREGAMENTO DE ALUNOS
-    // ----------------------------------------------------------------
+    // ================================================================
     function carregarNomes() {
         const turma = document.getElementById('selectTurma').value;
         const selectNome = document.getElementById('selectNome');
@@ -593,57 +586,33 @@
         document.getElementById('spanEmail').textContent = '-';
     }
 
-    // ----------------------------------------------------------------
-    // ENVIO PARA PLANILHA (Google Apps Script) - VERSÃO CORRIGIDA
-    // ----------------------------------------------------------------
-function enviarRespostas() {
-    const turma = document.getElementById('selectTurma').value;
-    const nome = document.getElementById('selectNome').value;
-    const ra = document.getElementById('spanRA').textContent;
+    // ================================================================
+    // ENVIO PARA PLANILHA - VERSÃO CORRIGIDA
+    // ================================================================
+    function enviarRespostas() {
+        const turma = document.getElementById('selectTurma').value;
+        const nome = document.getElementById('selectNome').value;
+        const ra = document.getElementById('spanRA').textContent;
+        const email = document.getElementById('spanEmail').textContent;
 
-    if (!turma || !nome) {
-        alert('Por favor, selecione sua turma e nome antes de enviar.');
-        return;
-    }
-
-    const respostas = [];
-    questoes.forEach((q, idx) => {
-        if (q.tipo === 'multipla') {
-            const selected = document.querySelector(`input[name="q${idx}"]:checked`);
-            respostas.push(selected ? selected.value : '');
-        } else {
-            const textarea = document.getElementById(`dissertativa_${idx}`);
-            respostas.push(textarea ? textarea.value : '');
+        if (!turma || !nome) {
+            alert('Por favor, selecione sua turma e nome antes de enviar.');
+            return;
         }
-    });
 
-    const payload = {
-        turma: turma,
-        nome: nome,
-        ra: ra,
-        respostas: respostas
-    };
+        // Coleta as respostas
+        const respostas = [];
+        questoes.forEach((q, idx) => {
+            if (q.tipo === 'multipla') {
+                const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+                respostas.push(selected ? selected.value : '');
+            } else {
+                const textarea = document.getElementById(`dissertativa_${idx}`);
+                respostas.push(textarea ? textarea.value : '');
+            }
+        });
 
-    // ATENÇÃO: Substitua pela URL do seu Apps Script (gerada após o deploy)
-    const scriptURL = 'https://script.google.com/macros/s/AKfycbzCxTkWH3UfvRUbX-YFqm-6jeehieZiYYpUEyuLP4JdkNU4qcCj5jn9ot6NjO9PnGoe/exec';
-
-    fetch(scriptURL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // <- CORRIGIDO
-        body: JSON.stringify(payload)
-    })
-    .then(() => {
-        document.getElementById('feedback').textContent = '✅ Respostas enviadas com sucesso! (Verifique a planilha)';
-        document.getElementById('feedback').className = 'feedback visible';
-    })
-    .catch(error => {
-        console.error('Erro:', error);
-        document.getElementById('feedback').textContent = '❌ Erro ao enviar. Tente novamente.';
-        document.getElementById('feedback').className = 'feedback visible';
-    });
-}
-        // Prepara dados para envio
+        // Prepara o payload
         const payload = {
             turma: turma,
             nome: nome,
@@ -652,7 +621,47 @@ function enviarRespostas() {
             respostas: respostas
         };
 
-    // Inicializa
+        // Feedback de carregamento
+        const feedback = document.getElementById('feedback');
+        feedback.textContent = '⏳ Enviando respostas...';
+        feedback.className = 'feedback visible carregando';
+
+        // ATENÇÃO: Substitua pela URL do seu Apps Script
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbzCxTkWH3UfvRUbX-YFqm-6jeehieZiYYpUEyuLP4JdkNU4qcCj5jn9ot6NjO9PnGoe/exec';
+
+        fetch(scriptURL, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload)
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            return response.json();
+        })
+        .then(data => {
+            if (data.success) {
+                feedback.textContent = '✅ Respostas enviadas com sucesso! (Verifique a planilha)';
+                feedback.className = 'feedback visible sucesso';
+            } else {
+                feedback.textContent = '❌ Erro ao enviar: ' + (data.error || 'Tente novamente.');
+                feedback.className = 'feedback visible erro';
+                console.error('Erro do servidor:', data);
+            }
+        })
+        .catch(error => {
+            console.error('Erro detalhado:', error);
+            feedback.textContent = '❌ Erro ao enviar. Verifique sua conexão e tente novamente.';
+            feedback.className = 'feedback visible erro';
+        });
+    }
+
+    // ================================================================
+    // INICIALIZA
+    // ================================================================
     renderQuestoes();
 </script>
 
