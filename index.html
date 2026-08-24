@@ -264,7 +264,7 @@
     <!-- QUESTÕES (geradas via JS) -->
     <div id="questoesContainer"></div>
 
-    <button class="btn-enviar" onclick="enviarRespostas()">?? Enviar respostas</button>
+    <button class="btn-enviar" onclick="enviarRespostas()">📤 Enviar respostas</button>
     <div id="feedback" class="feedback"></div>
     <div class="footer">As respostas serão registradas na planilha. Questões dissertativas estão indicadas.</div>
 </div>
@@ -615,7 +615,7 @@
         };
 
         // ATENÇÃO: Substitua pela URL do seu Apps Script
-        const scriptURL = 'https://script.google.com/macros/s/AKfycbzz0tyjrrvmMGqAPZVz1K6KUrTkHIPiE7e4bUv6GeBkXHAfUKtWTY7Ro_OSED_mNwxa/exec';
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbw2XV0JpRsCScnA0xBuD0hLSG4bDkynJYpFQoUjFEyzCQ9pS1NQqOGPcHn5bUxwG4OC/exec';
 
         fetch(scriptURL, {
             method: 'POST',
@@ -624,12 +624,12 @@
             body: JSON.stringify(payload)
         })
         .then(() => {
-            document.getElementById('feedback').textContent = '? Respostas enviadas com sucesso! (Verifique a planilha)';
+            document.getElementById('feedback').textContent = '✅ Respostas enviadas com sucesso! (Verifique a planilha)';
             document.getElementById('feedback').className = 'feedback visible';
         })
         .catch(error => {
             console.error('Erro:', error);
-            document.getElementById('feedback').textContent = '? Erro ao enviar. Tente novamente.';
+            document.getElementById('feedback').textContent = '❌ Erro ao enviar. Tente novamente.';
             document.getElementById('feedback').className = 'feedback visible';
         });
     }
