@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Atividade - Ciências 6º Ano - 3º Bimestre</title>
+    <title>Atividade - CiÃªncias 6Âº Ano - 3Âº Bimestre</title>
     <style>
         * {
             box-sizing: border-box;
@@ -231,7 +231,7 @@
 <div class="container" id="app">
     <div class="header">
         <h1>E.E. LYDIA KITZ MOREIRA</h1>
-        <h2>Atividade de Ciências – 6º Ano – 3º Bimestre</h2>
+        <h2>Atividade de CiÃªncias â€“ 6Âº Ano â€“ 3Âº Bimestre</h2>
     </div>
 
     <!-- DADOS DO ALUNO -->
@@ -240,9 +240,9 @@
             <label>Turma:</label>
             <select id="selectTurma" onchange="carregarNomes()">
                 <option value="">Selecione</option>
-                <option value="6°Ano A">6°Ano A</option>
-                <option value="6°Ano B">6°Ano B</option>
-                <option value="6°Ano C">6°Ano C</option>
+                <option value="6Â°Ano A">6Â°Ano A</option>
+                <option value="6Â°Ano B">6Â°Ano B</option>
+                <option value="6Â°Ano C">6Â°Ano C</option>
             </select>
         </div>
         <div class="campo">
@@ -261,12 +261,12 @@
         </div>
     </div>
 
-    <!-- QUESTÕES (geradas via JS) -->
+    <!-- QUESTÃ•ES (geradas via JS) -->
     <div id="questoesContainer"></div>
 
     <button class="btn-enviar" onclick="enviarRespostas()">?? Enviar respostas</button>
     <div id="feedback" class="feedback"></div>
-    <div class="footer">As respostas serão registradas na planilha. Questões dissertativas estão indicadas.</div>
+    <div class="footer">As respostas serÃ£o registradas na planilha. QuestÃµes dissertativas estÃ£o indicadas.</div>
 </div>
 
 <script>
@@ -274,7 +274,7 @@
     // BASE DE DADOS DOS ALUNOS (conforme planilhas fornecidas)
     // ----------------------------------------------------------------
     const alunosPorTurma = {
-        "6°Ano A": [
+        "6Â°Ano A": [
             { nome: "ANA CHRYSTINA TIEKO DA PAIXAO", ra: "115865039", dig: "5", email: "00001158650395SP@al.educacao.sp.gov.br" },
             { nome: "ANTONELLA ALVES XAVIER", ra: "121475554", dig: "9", email: "00001214755549SP@al.educacao.sp.gov.br" },
             { nome: "ARTHUR DANIEL MASSAKI LIMA", ra: "121483786", dig: "4", email: "00001214837864SP@al.educacao.sp.gov.br" },
@@ -305,7 +305,7 @@
             { nome: "VINICIUS BESERRA ARAUJO", ra: "115067918", dig: "9", email: "00001150679189SP@al.educacao.sp.gov.br" },
             { nome: "VINICIUS RIBEIRO AMARAL ABRAHAO", ra: "116522317", dig: "X", email: "0000116522317XSP@al.educacao.sp.gov.br" }
         ],
-        "6°Ano B": [
+        "6Â°Ano B": [
             { nome: "ANA CLARA BATISTA BRITO", ra: "114693372", dig: "1", email: "00001146933721SP@al.educacao.sp.gov.br" },
             { nome: "ANNA JULIA CARVALHO MARQUES", ra: "121487411", dig: "3", email: "00001214874113sp@al.educacao.sp.gov.br" },
             { nome: "DAVI LUIZ CARDOSO BARBOSA", ra: "115878112", dig: "X", email: "0000115878112xsp@al.educacao.sp.gov.br" },
@@ -335,9 +335,9 @@
             { nome: "DAVI HENRIQUE SILVA DE MELO", ra: "115877906", dig: "9", email: "00001158779069SP@al.educacao.sp.gov.br" },
             { nome: "EVELYN LORRANNY SANTOS OLIVEIRA", ra: "116503639", dig: "3", email: "00001165036393sp@al.educacao.sp.gov.br" }
         ],
-        "6°Ano C": [
+        "6Â°Ano C": [
             { nome: "ANA JULIA DE SOUZA LOPES", ra: "121494768", dig: "2", email: "00001214947682sp@al.educacao.sp.gov.br" },
-            { nome: "ARTHUR GOMES MINZÉ", ra: "120627732", dig: "4", email: "00001206277324SP@al.educacao.sp.gov.br" },
+            { nome: "ARTHUR GOMES MINZÃ‰", ra: "120627732", dig: "4", email: "00001206277324SP@al.educacao.sp.gov.br" },
             { nome: "BRAYAN DE OLIVEIRA LOPES", ra: "116500830", dig: "0", email: "00001165008300sp@al.educacao.sp.gov.br" },
             { nome: "CARLOS HENRIQUE ROSA PAULINO", ra: "115066913", dig: "5", email: "00001150669135sp@al.educacao.sp.gov.br" },
             { nome: "DAVI LUCAS DE SOUZA SILVA", ra: "115877985", dig: "9", email: "00001158779859SP@al.educacao.sp.gov.br" },
@@ -368,21 +368,21 @@
     };
 
     // ----------------------------------------------------------------
-    // QUESTÕES (10 questões: 7 múltipla escolha + 3 dissertativas)
-    // Aulas 1 a 10 do 3º bimestre (conforme guia priorizado)
+    // QUESTÃ•ES (10 questÃµes: 7 mÃºltipla escolha + 3 dissertativas)
+    // Aulas 1 a 10 do 3Âº bimestre (conforme guia priorizado)
     // ----------------------------------------------------------------
     const questoes = [
         // Aula 1: Teoria celular (AE5)
         {
             tipo: "multipla",
             aula: 1,
-            enunciado: 'A teoria celular é um dos pilares da Biologia. Segundo essa teoria, todos os seres vivos são formados por células. Analise a imagem e identifique a afirmativa que NÃO está de acordo com a teoria celular.',
+            enunciado: 'A teoria celular Ã© um dos pilares da Biologia. Segundo essa teoria, todos os seres vivos sÃ£o formados por cÃ©lulas. Analise a imagem e identifique a afirmativa que NÃƒO estÃ¡ de acordo com a teoria celular.',
             imagem: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Animal_cell_structure_en.svg/400px-Animal_cell_structure_en.svg.png',
             alternativas: [
-                'A célula é a unidade estrutural dos seres vivos.',
-                'Toda célula se origina de outra célula preexistente.',
-                'Os vírus são considerados seres vivos, pois possuem células.',
-                'As células podem ser unicelulares ou pluricelulares.'
+                'A cÃ©lula Ã© a unidade estrutural dos seres vivos.',
+                'Toda cÃ©lula se origina de outra cÃ©lula preexistente.',
+                'Os vÃ­rus sÃ£o considerados seres vivos, pois possuem cÃ©lulas.',
+                'As cÃ©lulas podem ser unicelulares ou pluricelulares.'
             ],
             correta: 2
         },
@@ -390,27 +390,27 @@
         {
             tipo: "multipla",
             aula: 2,
-            enunciado: 'O desenvolvimento do microscópio foi fundamental para os avanços no estudo das células. Qual das alternativas abaixo descreve corretamente uma contribuição desse instrumento para a Ciência?',
+            enunciado: 'O desenvolvimento do microscÃ³pio foi fundamental para os avanÃ§os no estudo das cÃ©lulas. Qual das alternativas abaixo descreve corretamente uma contribuiÃ§Ã£o desse instrumento para a CiÃªncia?',
             imagem: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Microscope_%28PSF%29.png/300px-Microscope_%28PSF%29.png',
             alternativas: [
-                'Permitiu observar a estrutura dos átomos.',
-                'Possibilitou a visualização de células e microrganismos.',
+                'Permitiu observar a estrutura dos Ã¡tomos.',
+                'Possibilitou a visualizaÃ§Ã£o de cÃ©lulas e microrganismos.',
                 'Foi usado para medir a temperatura das estrelas.',
                 'Auxiliou na descoberta da gravidade.'
             ],
             correta: 1
         },
-        // Aula 3: Introdução à estrutura celular (AE5)
+        // Aula 3: IntroduÃ§Ã£o Ã  estrutura celular (AE5)
         {
             tipo: "multipla",
             aula: 3,
-            enunciado: 'Toda célula possui três componentes básicos: membrana, citoplasma e material genético. Analise a imagem e indique qual estrutura é responsável por controlar as atividades celulares e armazenar as informações genéticas.',
+            enunciado: 'Toda cÃ©lula possui trÃªs componentes bÃ¡sicos: membrana, citoplasma e material genÃ©tico. Analise a imagem e indique qual estrutura Ã© responsÃ¡vel por controlar as atividades celulares e armazenar as informaÃ§Ãµes genÃ©ticas.',
             imagem: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Animal_cell_structure_en.svg/400px-Animal_cell_structure_en.svg.png',
             alternativas: [
-                'Membrana plasmática',
+                'Membrana plasmÃ¡tica',
                 'Citoplasma',
-                'Núcleo',
-                'Mitocôndria'
+                'NÃºcleo',
+                'MitocÃ´ndria'
             ],
             correta: 2
         },
@@ -418,83 +418,83 @@
         {
             tipo: "multipla",
             aula: 4,
-            enunciado: 'As células podem ser classificadas em procariontes e eucariontes. A principal diferença entre elas é a presença de núcleo organizado. Qual dos organismos a seguir é composto por células procariontes?',
+            enunciado: 'As cÃ©lulas podem ser classificadas em procariontes e eucariontes. A principal diferenÃ§a entre elas Ã© a presenÃ§a de nÃºcleo organizado. Qual dos organismos a seguir Ã© composto por cÃ©lulas procariontes?',
             imagem: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Bacteria_cell_diagram.svg/350px-Bacteria_cell_diagram.svg.png',
             alternativas: [
                 'Cogumelo (fungo)',
-                'Bactéria',
+                'BactÃ©ria',
                 'Planta',
                 'Animal'
             ],
             correta: 1
         },
-        // Aula 5: Célula animal (AE5)
+        // Aula 5: CÃ©lula animal (AE5)
         {
             tipo: "multipla",
             aula: 5,
-            enunciado: 'A célula animal possui organelas que desempenham funções específicas. Qual organela é responsável pela produção de energia (respiração celular) na célula animal?',
+            enunciado: 'A cÃ©lula animal possui organelas que desempenham funÃ§Ãµes especÃ­ficas. Qual organela Ã© responsÃ¡vel pela produÃ§Ã£o de energia (respiraÃ§Ã£o celular) na cÃ©lula animal?',
             imagem: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Animal_cell_structure_en.svg/400px-Animal_cell_structure_en.svg.png',
             alternativas: [
-                'Retículo endoplasmático',
+                'RetÃ­culo endoplasmÃ¡tico',
                 'Lisossomo',
-                'Mitocôndria',
+                'MitocÃ´ndria',
                 'Complexo de Golgi'
             ],
             correta: 2
         },
-        // Aula 6: Célula vegetal (AE5)
+        // Aula 6: CÃ©lula vegetal (AE5)
         {
             tipo: "multipla",
             aula: 6,
-            enunciado: 'A célula vegetal possui estruturas exclusivas que a diferenciam da célula animal. Observe a imagem e identifique qual estrutura é responsável pela realização da fotossíntese.',
+            enunciado: 'A cÃ©lula vegetal possui estruturas exclusivas que a diferenciam da cÃ©lula animal. Observe a imagem e identifique qual estrutura Ã© responsÃ¡vel pela realizaÃ§Ã£o da fotossÃ­ntese.',
             imagem: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Plant_cell_structure-en.svg/400px-Plant_cell_structure-en.svg.png',
             alternativas: [
-                'Vacúolo',
+                'VacÃºolo',
                 'Cloroplasto',
                 'Parede celular',
-                'Mitocôndria'
+                'MitocÃ´ndria'
             ],
             correta: 1
         },
-        // Aula 7 e 8: Construção de modelo celular (AE5) – dissertativa
+        // Aula 7 e 8: ConstruÃ§Ã£o de modelo celular (AE5) â€“ dissertativa
         {
             tipo: "dissertativa",
             aula: 7,
-            enunciado: 'Após construir um modelo tridimensional de uma célula vegetal, explique a função de cada uma das seguintes estruturas: membrana plasmática, cloroplasto e núcleo. Justifique a importância de cada uma para o funcionamento da célula.',
+            enunciado: 'ApÃ³s construir um modelo tridimensional de uma cÃ©lula vegetal, explique a funÃ§Ã£o de cada uma das seguintes estruturas: membrana plasmÃ¡tica, cloroplasto e nÃºcleo. Justifique a importÃ¢ncia de cada uma para o funcionamento da cÃ©lula.',
             imagem: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Plant_cell_structure-en.svg/400px-Plant_cell_structure-en.svg.png'
         },
-        // Aula 9: Bactérias (AE5)
+        // Aula 9: BactÃ©rias (AE5)
         {
             tipo: "multipla",
             aula: 9,
-            enunciado: 'As bactérias são organismos procariontes que podem apresentar diferentes formatos. Qual das alternativas abaixo descreve corretamente uma característica das bactérias?',
+            enunciado: 'As bactÃ©rias sÃ£o organismos procariontes que podem apresentar diferentes formatos. Qual das alternativas abaixo descreve corretamente uma caracterÃ­stica das bactÃ©rias?',
             imagem: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Bacteria_cell_diagram.svg/350px-Bacteria_cell_diagram.svg.png',
             alternativas: [
-                'Possuem núcleo organizado.',
-                'São organismos eucariontes.',
+                'Possuem nÃºcleo organizado.',
+                'SÃ£o organismos eucariontes.',
                 'Podem ser encontradas em diversos ambientes, incluindo o corpo humano.',
-                'Realizam fotossíntese obrigatoriamente.'
+                'Realizam fotossÃ­ntese obrigatoriamente.'
             ],
             correta: 2
         },
-        // Aula 10: Fungos (AE5) – dissertativa
+        // Aula 10: Fungos (AE5) â€“ dissertativa
         {
             tipo: "dissertativa",
             aula: 10,
-            enunciado: 'Os fungos são organismos eucariontes, unicelulares ou pluricelulares. Descreva duas funções ecológicas importantes dos fungos no ambiente e como eles se relacionam com outros seres vivos.',
+            enunciado: 'Os fungos sÃ£o organismos eucariontes, unicelulares ou pluricelulares. Descreva duas funÃ§Ãµes ecolÃ³gicas importantes dos fungos no ambiente e como eles se relacionam com outros seres vivos.',
             imagem: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Fungi_collage.jpg/400px-Fungi_collage.jpg'
         },
-        // Aula extra (protozoários) – dissertativa
+        // Aula extra (protozoÃ¡rios) â€“ dissertativa
         {
             tipo: "dissertativa",
             aula: 11,
-            enunciado: 'Protozoários são organismos unicelulares eucariontes. Cite dois exemplos de doenças causadas por protozoários e explique como elas podem ser prevenidas.',
+            enunciado: 'ProtozoÃ¡rios sÃ£o organismos unicelulares eucariontes. Cite dois exemplos de doenÃ§as causadas por protozoÃ¡rios e explique como elas podem ser prevenidas.',
             imagem: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Paramecium.jpg/300px-Paramecium.jpg'
         }
     ];
 
     // ----------------------------------------------------------------
-    // RENDERIZA QUESTÕES
+    // RENDERIZA QUESTÃ•ES
     // ----------------------------------------------------------------
     function renderQuestoes() {
         const container = document.getElementById('questoesContainer');
@@ -503,10 +503,10 @@
             const div = document.createElement('div');
             div.className = 'question';
             let html = `<div class="badge-aula">Aula ${q.aula}</div>`;
-            html += `<p><strong>Questão ${idx+1}</strong> – ${q.tipo === 'multipla' ? 'Múltipla escolha' : 'Dissertativa'}</p>`;
+            html += `<p><strong>QuestÃ£o ${idx+1}</strong> â€“ ${q.tipo === 'multipla' ? 'MÃºltipla escolha' : 'Dissertativa'}</p>`;
             html += `<p>${q.enunciado}</p>`;
             if (q.imagem) {
-                html += `<img src="${q.imagem}" alt="Imagem ilustrativa da questão" loading="lazy">`;
+                html += `<img src="${q.imagem}" alt="Imagem ilustrativa da questÃ£o" loading="lazy">`;
             }
             if (q.tipo === 'multipla') {
                 html += `<div class="alternativas" id="alternativas_${idx}">`;
@@ -528,7 +528,7 @@
     }
 
     // ----------------------------------------------------------------
-    // FUNÇÃO PARA SELECIONAR ALTERNATIVA (efeito visual)
+    // FUNÃ‡ÃƒO PARA SELECIONAR ALTERNATIVA (efeito visual)
     // ----------------------------------------------------------------
     function selecionarAlternativa(questaoIndex, alternativaIndex) {
         const container = document.getElementById(`alternativas_${questaoIndex}`);
@@ -550,7 +550,7 @@
     }
 
     // ----------------------------------------------------------------
-    // FUNÇÕES DE CARREGAMENTO DE ALUNOS
+    // FUNÃ‡Ã•ES DE CARREGAMENTO DE ALUNOS
     // ----------------------------------------------------------------
     function carregarNomes() {
         const turma = document.getElementById('selectTurma').value;
@@ -614,8 +614,8 @@
             respostas: respostas
         };
 
-        // ATENÇÃO: Substitua pela URL do seu Apps Script
-        const scriptURL = 'https://script.google.com/macros/s/AKfycbw2XV0JpRsCScnA0xBuD0hLSG4bDkynJYpFQoUjFEyzCQ9pS1NQqOGPcHn5bUxwG4OC/exec';
+        // ATENÃ‡ÃƒO: Substitua pela URL do seu Apps Script
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbzz0tyjrrvmMGqAPZVz1K6KUrTkHIPiE7e4bUv6GeBkXHAfUKtWTY7Ro_OSED_mNwxa/exec';
 
         fetch(scriptURL, {
             method: 'POST',
