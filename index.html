@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade - Ciências 6º Ano - 3º Bimestre</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: #f0f4f8;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: white;
+            padding: 25px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #2c3e50;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            font-size: 1.8rem;
+            color: #1a2a3a;
+            margin: 0;
+        }
+        .header h2 {
+            font-size: 1.2rem;
+            color: #2c3e50;
+            font-weight: 400;
+            margin: 4px 0 0;
+        }
+        .info-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px 30px;
+            background: #e9edf2;
+            padding: 15px 20px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            align-items: center;
+        }
+        .info-row label {
+            font-weight: 600;
+            color: #1f2a36;
+            margin-right: 6px;
+        }
+        .info-row select, .info-row input {
+            padding: 8px 14px;
+            border-radius: 30px;
+            border: 1px solid #bcc9d6;
+            background: white;
+            font-size: 1rem;
+            min-width: 160px;
+        }
+        .info-row .campo {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .info-row .campo span {
+            background: white;
+            padding: 6px 16px;
+            border-radius: 30px;
+            border: 1px solid #bcc9d6;
+            min-width: 120px;
+        }
+        .question {
+            background: #f8faff;
+            border-left: 6px solid #2a7de1;
+            padding: 16px 20px;
+            margin-bottom: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+        .question img {
+            max-width: 100%;
+            max-height: 180px;
+            margin: 10px 0 12px;
+            border-radius: 12px;
+            border: 1px solid #dde3ed;
+            display: block;
+        }
+        .question p {
+            font-weight: 500;
+            margin: 0 0 10px;
+            font-size: 1.05rem;
+        }
+        .alternativas {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin: 10px 0 6px;
+        }
+        .alternativas label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f2f6fc;
+            padding: 10px 16px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            border: 1px solid #d0dceb;
+            box-shadow: 0 4px 0 #b0c4d8, 0 2px 6px rgba(0,0,0,0.1);
+            position: relative;
+            top: 0;
+            font-weight: 500;
+            color: #1f2a36;
+        }
+        .alternativas label:hover {
+            background: #e3ecf9;
+            border-color: #a0bddb;
+        }
+        .alternativas label.selecionada {
+            background: #1a6b3c !important;
+            color: white !important;
+            font-weight: 700 !important;
+            border-color: #0f4a2a !important;
+            box-shadow: 0 1px 0 #0f4a2a, 0 1px 4px rgba(0,0,0,0.2) !important;
+            top: 3px !important;
+        }
+        .alternativas label.selecionada span {
+            color: white !important;
+            font-weight: 700 !important;
+        }
+        .alternativas input[type="radio"] {
+            accent-color: #1a6b3c;
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+        .alternativas label.selecionada input[type="radio"] {
+            accent-color: white;
+        }
+        .dissertativa {
+            margin-top: 6px;
+        }
+        .dissertativa textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 16px;
+            border: 1px solid #cbd7e6;
+            font-size: 1rem;
+            background: white;
+            resize: vertical;
+            min-height: 80px;
+            font-family: inherit;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+        }
+        .dissertativa textarea:focus {
+            outline: 2px solid #2a7de1;
+            border-color: transparent;
+        }
+        .btn-enviar {
+            background: #1f5f9e;
+            color: white;
+            border: none;
+            font-size: 1.3rem;
+            font-weight: 600;
+            padding: 16px 32px;
+            border-radius: 60px;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 10px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 0 #0f3a62;
+            position: relative;
+            top: 0;
+        }
+        .btn-enviar:hover {
+            background: #154a7a;
+            transform: scale(1.01);
+        }
+        .btn-enviar:active {
+            transform: scale(0.97);
+            top: 2px;
+            box-shadow: 0 2px 0 #0f3a62;
+        }
+        .feedback {
+            margin-top: 20px;
+            padding: 14px;
+            border-radius: 16px;
+            background: #d4e2f5;
+            text-align: center;
+            font-weight: 500;
+            display: none;
+        }
+        .feedback.visible {
+            display: block;
+        }
+        .footer {
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #4a5b6e;
+            text-align: center;
+            border-top: 1px solid #d0dceb;
+            padding-top: 16px;
+        }
+        .badge-aula {
+            display: inline-block;
+            background: #2a7de1;
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 10px;
+            border-radius: 30px;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            .container { padding: 16px; }
+            .info-row { flex-direction: column; align-items: stretch; }
+            .alternativas label { padding: 8px 12px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="app">
+    <div class="header">
+        <h1>E.E. LYDIA KITZ MOREIRA</h1>
+        <h2>Atividade de Ciências – 6º Ano – 3º Bimestre</h2>
+    </div>
+
+    <!-- DADOS DO ALUNO -->
+    <div class="info-row">
+        <div class="campo">
+            <label>Turma:</label>
+            <select id="selectTurma" onchange="carregarNomes()">
+                <option value="">Selecione</option>
+                <option value="6°Ano A">6°Ano A</option>
+                <option value="6°Ano B">6°Ano B</option>
+                <option value="6°Ano C">6°Ano C</option>
+            </select>
+        </div>
+        <div class="campo">
+            <label>Nome:</label>
+            <select id="selectNome" onchange="carregarDadosAluno()">
+                <option value="">Selecione a turma primeiro</option>
+            </select>
+        </div>
+        <div class="campo">
+            <label>RA:</label>
+            <span id="spanRA">-</span>
+        </div>
+        <div class="campo">
+            <label>Email:</label>
+            <span id="spanEmail">-</span>
+        </div>
+    </div>
+
+    <!-- QUESTÕES (geradas via JS) -->
+    <div id="questoesContainer"></div>
+
+    <button class="btn-enviar" onclick="enviarRespostas()">?? Enviar respostas</button>
+    <div id="feedback" class="feedback"></div>
+    <div class="footer">As respostas serão registradas na planilha. Questões dissertativas estão indicadas.</div>
+</div>
+
+<script>
+    // ----------------------------------------------------------------
+    // BASE DE DADOS DOS ALUNOS (conforme planilhas fornecidas)
+    // ----------------------------------------------------------------
+    const alunosPorTurma = {
+        "6°Ano A": [
+            { nome: "ANA CHRYSTINA TIEKO DA PAIXAO", ra: "115865039", dig: "5", email: "00001158650395SP@al.educacao.sp.gov.br" },
+            { nome: "ANTONELLA ALVES XAVIER", ra: "121475554", dig: "9", email: "00001214755549SP@al.educacao.sp.gov.br" },
+            { nome: "ARTHUR DANIEL MASSAKI LIMA", ra: "121483786", dig: "4", email: "00001214837864SP@al.educacao.sp.gov.br" },
+            { nome: "BARBARA CRISTINA FERREIRA DA SILVA", ra: "123020364", dig: "3", email: "00001230203643sp@al.educacao.sp.gov.br" },
+            { nome: "BERNARDO GOMES ANDRADE DE OLIVEIRA", ra: "121494038", dig: "9", email: "00001214940389sp@al.educacao.sp.gov.br" },
+            { nome: "BYANCA DOS SANTOS PEREIRA", ra: "116500967", dig: "5", email: "00001165009675sp@al.educacao.sp.gov.br" },
+            { nome: "DANIEL DA SILVA MARQUES", ra: "115877684", dig: "6", email: "00001158776846sp@al.educacao.sp.gov.br" },
+            { nome: "DAVI LUCAS DA SILVA FEITOSA", ra: "116501864", dig: "0", email: "00001165018640SP@al.educacao.sp.gov.br" },
+            { nome: "DIOGO SOARES FIUZA", ra: "120626520", dig: "6", email: "00001206265206sp@al.educacao.sp.gov.br" },
+            { nome: "EDUARDA SOPHIA LOPES LIMA", ra: "116502560", dig: "7", email: "00001165025607SP@al.educacao.sp.gov.br" },
+            { nome: "EDUARDA STHEFANY MARQUES DA SILVA", ra: "114738560", dig: "9", email: "00001147385609sp@al.educacao.sp.gov.br" },
+            { nome: "ENZO GABRIEL SOUZA LOPES", ra: "115878997", dig: "X", email: "0000115878997xsp@al.educacao.sp.gov.br" },
+            { nome: "ESTER VITORIA FELIX DA CRUZ", ra: "115879196", dig: "3", email: "00001158791963SP@al.educacao.sp.gov.br" },
+            { nome: "GUILHERME HENRIQUE ALMEIDA DO NASCIMENTO", ra: "122358464", dig: "1", email: "00001223584641sp@al.educacao.sp.gov.br" },
+            { nome: "HIAGO ALEXANDRE BARBOSA DE PAULA", ra: "116671183", dig: "3", email: "00001166711833sp@al.educacao.sp.gov.br" },
+            { nome: "JORGE GABRIEL SANTOS ASSIS", ra: "121487546", dig: "4", email: "00001214875464sp@al.educacao.sp.gov.br" },
+            { nome: "MARIA CLARA MOURA ROMUALDO", ra: "125907584", dig: "9", email: "00001259075849sp@al.educacao.sp.gov.br" },
+            { nome: "MATHEUS CARVALHO ROSA", ra: "121488429", dig: "5", email: "00001214884295SP@al.educacao.sp.gov.br" },
+            { nome: "MELISSA MIRELLY OLIVEIRA DOS REIS", ra: "116517595", dig: "2", email: "00001165175952SP@al.educacao.sp.gov.br" },
+            { nome: "MURILO SARAIVA TRINDADE", ra: "121479104", dig: "9", email: "00001214791049SP@al.educacao.sp.gov.br" },
+            { nome: "PABLO LUCAS DA SILVA", ra: "115888557", dig: "X", email: "0000115888557XSP@al.educacao.sp.gov.br" },
+            { nome: "PEDRO HENRIQUE DO NASCIMENTO SANTOS", ra: "115889114", dig: "3", email: "00001158891143SP@al.educacao.sp.gov.br" },
+            { nome: "PEDRO LUCAS CRUZ PRIORI", ra: "115889226", dig: "3", email: "00001158892263SP@al.educacao.sp.gov.br" },
+            { nome: "PIETRO OLIVEIRA FREITAS", ra: "123926792", dig: "7", email: "00001239267927sp@al.educacao.sp.gov.br" },
+            { nome: "RAFAEL ALVES ROCHA", ra: "124251136", dig: "2", email: "00001242511362sp@al.educacao.sp.gov.br" },
+            { nome: "RIQUELME SOTERO RODRIGUES", ra: "123013870", dig: "5", email: "00001230138705SP@al.educacao.sp.gov.br" },
+            { nome: "SOPHIA GIOVANA OLIVEIRA ALVES", ra: "116521364", dig: "3", email: "00001165213643SP@al.educacao.sp.gov.br" },
+            { nome: "VINICIUS BESERRA ARAUJO", ra: "115067918", dig: "9", email: "00001150679189SP@al.educacao.sp.gov.br" },
+            { nome: "VINICIUS RIBEIRO AMARAL ABRAHAO", ra: "116522317", dig: "X", email: "0000116522317XSP@al.educacao.sp.gov.br" }
+        ],
+        "6°Ano B": [
+            { nome: "ANA CLARA BATISTA BRITO", ra: "114693372", dig: "1", email: "00001146933721SP@al.educacao.sp.gov.br" },
+            { nome: "ANNA JULIA CARVALHO MARQUES", ra: "121487411", dig: "3", email: "00001214874113sp@al.educacao.sp.gov.br" },
+            { nome: "DAVI LUIZ CARDOSO BARBOSA", ra: "115878112", dig: "X", email: "0000115878112xsp@al.educacao.sp.gov.br" },
+            { nome: "ELOAH OLIVEIRA DE SOUZA", ra: "125473061", dig: "8", email: "00001254730618sp@al.educacao.sp.gov.br" },
+            { nome: "ESTHER ARAUJO DE OLIVEIRA", ra: "120673269", dig: "6", email: "00001206732696SP@al.educacao.sp.gov.br" },
+            { nome: "JAMILY FERNANDA GONZALES ADUVIRI", ra: "115364767", dig: "9", email: "00001153647679SP@al.educacao.sp.gov.br" },
+            { nome: "KENNEDY GABRIEL ALVES DA SILVA", ra: "120513258", dig: "2", email: "00001205132582SP@al.educacao.sp.gov.br" },
+            { nome: "LAURA VITORIA JESUS SOUZA", ra: "115885105", dig: "4", email: "00001158851054sp@al.educacao.sp.gov.br" },
+            { nome: "MARIA EDUARDA RIBEIRO DE OLIVEIRA ROCHA", ra: "121490813", dig: "5", email: "00001214908135sp@al.educacao.sp.gov.br" },
+            { nome: "MARIA LUIZA ALVES DA SILVA", ra: "123924084", dig: "3", email: "00001239240843sp@al.educacao.sp.gov.br" },
+            { nome: "MATHEUS MEDEIROS DE FARIA MONZEN", ra: "120777079", dig: "6", email: "00001207770796SP@al.educacao.sp.gov.br" },
+            { nome: "MIGUEL GOUVEA CARDOSO", ra: "121493503", dig: "5", email: "00001214935035SP@al.educacao.sp.gov.br" },
+            { nome: "MIGUEL OLIVEIRA ALVES", ra: "115887723", dig: "7", email: "00001158877237SP@al.educacao.sp.gov.br" },
+            { nome: "MIGUEL SILVA SOUZA", ra: "116518049", dig: "2", email: "00001165180492SP@al.educacao.sp.gov.br" },
+            { nome: "MILLENA ALEJANDRA CARDOSO BUSTILLOS", ra: "116518275", dig: "0", email: "00001165182750SP@al.educacao.sp.gov.br" },
+            { nome: "MILLENA OLIVEIRA DOS SANTOS", ra: "115070136", dig: "5", email: "00001150701365SP@al.educacao.sp.gov.br" },
+            { nome: "NICOLE FERREIRA SANTOS", ra: "115888404", dig: "7", email: "00001158884047SP@al.educacao.sp.gov.br" },
+            { nome: "NICOLLY EVARISTO DUTRA", ra: "122359565", dig: "1", email: "00001223595651SP@al.educacao.sp.gov.br" },
+            { nome: "PIETRO GABRIEL VIEIRA DA SILVA", ra: "115313726", dig: "4", email: "00001153137264SP@al.educacao.sp.gov.br" },
+            { nome: "RICHARD SAMUEL PEREIRA NASCIMENTO", ra: "121495981", dig: "7", email: "00001214959817SP@al.educacao.sp.gov.br" },
+            { nome: "SARA CAROLINE FONSECA PORFIRIO", ra: "121622237", dig: "X", email: "0000121622237xsp@al.educacao.sp.gov.br" },
+            { nome: "SOPHIA RIBEIRO SANTOS", ra: "116521470", dig: "2", email: "00001165214702SP@al.educacao.sp.gov.br" },
+            { nome: "THAYLA EMANOELLY ANDRADE FIDELIS", ra: "122358364", dig: "8", email: "00001223583648SP@al.educacao.sp.gov.br" },
+            { nome: "VITORIA YASMIN FIRMINO DE OLIVEIRA", ra: "121494039", dig: "0", email: "00001214940390SP@al.educacao.sp.gov.br" },
+            { nome: "WILLIAM ALVES CORAZZA", ra: "116522772", dig: "1", email: "00001165227721SP@al.educacao.sp.gov.br" },
+            { nome: "MANUELA ELI DOS SANTOS SILVA", ra: "115886193", dig: "X", email: "0000115886193xsp@al.educacao.sp.gov.br" },
+            { nome: "DAVI HENRIQUE SILVA DE MELO", ra: "115877906", dig: "9", email: "00001158779069SP@al.educacao.sp.gov.br" },
+            { nome: "EVELYN LORRANNY SANTOS OLIVEIRA", ra: "116503639", dig: "3", email: "00001165036393sp@al.educacao.sp.gov.br" }
+        ],
+        "6°Ano C": [
+            { nome: "ANA JULIA DE SOUZA LOPES", ra: "121494768", dig: "2", email: "00001214947682sp@al.educacao.sp.gov.br" },
+            { nome: "ARTHUR GOMES MINZÉ", ra: "120627732", dig: "4", email: "00001206277324SP@al.educacao.sp.gov.br" },
+            { nome: "BRAYAN DE OLIVEIRA LOPES", ra: "116500830", dig: "0", email: "00001165008300sp@al.educacao.sp.gov.br" },
+            { nome: "CARLOS HENRIQUE ROSA PAULINO", ra: "115066913", dig: "5", email: "00001150669135sp@al.educacao.sp.gov.br" },
+            { nome: "DAVI LUCAS DE SOUZA SILVA", ra: "115877985", dig: "9", email: "00001158779859SP@al.educacao.sp.gov.br" },
+            { nome: "DAVI LUCAS MATIAS RIBEIRO", ra: "116501902", dig: "4", email: "00001165019024sp@al.educacao.sp.gov.br" },
+            { nome: "DAVI SOUSA OLIVEIRA", ra: "116502240", dig: "0", email: "00001165022400sp@al.educacao.sp.gov.br" },
+            { nome: "FELIPE GABRIEL ALVES ARAUJO", ra: "115556262", dig: "8", email: "00001155562628SP@al.educacao.sp.gov.br" },
+            { nome: "GEOVANA SALDANHA DOS SANTOS", ra: "116504471", dig: "7", email: "00001165044717sp@al.educacao.sp.gov.br" },
+            { nome: "ISABELLY DE OLIVEIRA SANTOS", ra: "121484870", dig: "9", email: "00001214848709SP@al.educacao.sp.gov.br" },
+            { nome: "JOHN GRIGORIO SILVA", ra: "116526248", dig: "4", email: "00001165262484SP@al.educacao.sp.gov.br" },
+            { nome: "KAMILY GABRIELLY SOARES XAVIER", ra: "116357800", dig: "9", email: "00001163578009SP@al.educacao.sp.gov.br" },
+            { nome: "KAROLINA APARECIDA DE LIRA", ra: "123013601", dig: "0", email: "00001230136010SP@al.educacao.sp.gov.br" },
+            { nome: "LAVINIA LIUS DE ALMEIDA MORAES", ra: "116493606", dig: "2", email: "00001164936062SP@al.educacao.sp.gov.br" },
+            { nome: "LEANDRO OLIVEIRA LINO", ra: "115885199", dig: "6", email: "00001158851996SP@al.educacao.sp.gov.br" },
+            { nome: "LUAN HENRIQUE BERNEGOSSO DA CRUZ", ra: "121485099", dig: "6", email: "00001214850996sp@al.educacao.sp.gov.br" },
+            { nome: "MARIA CLARA DE SOUZA LOPES", ra: "123001171", dig: "7", email: "00001230011717sp@al.educacao.sp.gov.br" },
+            { nome: "MIQUEIAS DEL VALLE ISAIAS MAGALHAES", ra: "116518294", dig: "4", email: "00001165182944sp@al.educacao.sp.gov.br" },
+            { nome: "MIQUEIAS PAULINO SILVA", ra: "115068338", dig: "7", email: "00001150683387SP@al.educacao.sp.gov.br" },
+            { nome: "NATAN CASTRO DE CARVALHO", ra: "121304940", dig: "4", email: "00001213049404sp@al.educacao.sp.gov.br" },
+            { nome: "NICOLLE MARQUES DA SILVA", ra: "122359539", dig: "0", email: "00001223595390SP@al.educacao.sp.gov.br" },
+            { nome: "PIETTRO SORRILHA SOUZA", ra: "121481465", dig: "7", email: "00001214814657SP@al.educacao.sp.gov.br" },
+            { nome: "RAFAELA FARIA SILVA", ra: "121858589", dig: "4", email: "00001218585894sp@al.educacao.sp.gov.br" },
+            { nome: "SOFIA GOMES DANTAS", ra: "122357965", dig: "7", email: "00001223579657sp@al.educacao.sp.gov.br" },
+            { nome: "TAYANK ROBER LIMACHI CHOQUE", ra: "115890916", dig: "0", email: "00001158909160sp@al.educacao.sp.gov.br" },
+            { nome: "VICTOR JUNIOR TENORIO COSTA", ra: "121492763", dig: "4", email: "00001214927634sp@al.educacao.sp.gov.br" },
+            { nome: "MELISSA DO NASCIMENTO FREITAS", ra: "115887449", dig: "2", email: "00001158874492SP@al.educacao.sp.gov.br" },
+            { nome: "LUHARA EMANUELLY SILVA FREITAS", ra: "115072488", dig: "2", email: "00001150724882SP@al.educacao.sp.gov.br" }
+        ]
+    };
+
+    // ----------------------------------------------------------------
+    // QUESTÕES (10 questões: 7 múltipla escolha + 3 dissertativas)
+    // Aulas 1 a 10 do 3º bimestre (conforme guia priorizado)
+    // ----------------------------------------------------------------
+    const questoes = [
+        // Aula 1: Teoria celular (AE5)
+        {
+            tipo: "multipla",
+            aula: 1,
+            enunciado: 'A teoria celular é um dos pilares da Biologia. Segundo essa teoria, todos os seres vivos são formados por células. Analise a imagem e identifique a afirmativa que NÃO está de acordo com a teoria celular.',
+            imagem: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Animal_cell_structure_en.svg/400px-Animal_cell_structure_en.svg.png',
+            alternativas: [
+                'A célula é a unidade estrutural dos seres vivos.',
+                'Toda célula se origina de outra célula preexistente.',
+                'Os vírus são considerados seres vivos, pois possuem células.',
+                'As células podem ser unicelulares ou pluricelulares.'
+            ],
+            correta: 2
+        },
+        // Aula 2: Desenvolvimento da microscopia (AE5)
+        {
+            tipo: "multipla",
+            aula: 2,
+            enunciado: 'O desenvolvimento do microscópio foi fundamental para os avanços no estudo das células. Qual das alternativas abaixo descreve corretamente uma contribuição desse instrumento para a Ciência?',
+            imagem: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Microscope_%28PSF%29.png/300px-Microscope_%28PSF%29.png',
+            alternativas: [
+                'Permitiu observar a estrutura dos átomos.',
+                'Possibilitou a visualização de células e microrganismos.',
+                'Foi usado para medir a temperatura das estrelas.',
+                'Auxiliou na descoberta da gravidade.'
+            ],
+            correta: 1
+        },
+        // Aula 3: Introdução à estrutura celular (AE5)
+        {
+            tipo: "multipla",
+            aula: 3,
+            enunciado: 'Toda célula possui três componentes básicos: membrana, citoplasma e material genético. Analise a imagem e indique qual estrutura é responsável por controlar as atividades celulares e armazenar as informações genéticas.',
+            imagem: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Animal_cell_structure_en.svg/400px-Animal_cell_structure_en.svg.png',
+            alternativas: [
+                'Membrana plasmática',
+                'Citoplasma',
+                'Núcleo',
+                'Mitocôndria'
+            ],
+            correta: 2
+        },
+        // Aula 4: Seres eucariontes e procariontes (AE5)
+        {
+            tipo: "multipla",
+            aula: 4,
+            enunciado: 'As células podem ser classificadas em procariontes e eucariontes. A principal diferença entre elas é a presença de núcleo organizado. Qual dos organismos a seguir é composto por células procariontes?',
+            imagem: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Bacteria_cell_diagram.svg/350px-Bacteria_cell_diagram.svg.png',
+            alternativas: [
+                'Cogumelo (fungo)',
+                'Bactéria',
+                'Planta',
+                'Animal'
+            ],
+            correta: 1
+        },
+        // Aula 5: Célula animal (AE5)
+        {
+            tipo: "multipla",
+            aula: 5,
+            enunciado: 'A célula animal possui organelas que desempenham funções específicas. Qual organela é responsável pela produção de energia (respiração celular) na célula animal?',
+            imagem: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Animal_cell_structure_en.svg/400px-Animal_cell_structure_en.svg.png',
+            alternativas: [
+                'Retículo endoplasmático',
+                'Lisossomo',
+                'Mitocôndria',
+                'Complexo de Golgi'
+            ],
+            correta: 2
+        },
+        // Aula 6: Célula vegetal (AE5)
+        {
+            tipo: "multipla",
+            aula: 6,
+            enunciado: 'A célula vegetal possui estruturas exclusivas que a diferenciam da célula animal. Observe a imagem e identifique qual estrutura é responsável pela realização da fotossíntese.',
+            imagem: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Plant_cell_structure-en.svg/400px-Plant_cell_structure-en.svg.png',
+            alternativas: [
+                'Vacúolo',
+                'Cloroplasto',
+                'Parede celular',
+                'Mitocôndria'
+            ],
+            correta: 1
+        },
+        // Aula 7 e 8: Construção de modelo celular (AE5) – dissertativa
+        {
+            tipo: "dissertativa",
+            aula: 7,
+            enunciado: 'Após construir um modelo tridimensional de uma célula vegetal, explique a função de cada uma das seguintes estruturas: membrana plasmática, cloroplasto e núcleo. Justifique a importância de cada uma para o funcionamento da célula.',
+            imagem: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Plant_cell_structure-en.svg/400px-Plant_cell_structure-en.svg.png'
+        },
+        // Aula 9: Bactérias (AE5)
+        {
+            tipo: "multipla",
+            aula: 9,
+            enunciado: 'As bactérias são organismos procariontes que podem apresentar diferentes formatos. Qual das alternativas abaixo descreve corretamente uma característica das bactérias?',
+            imagem: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Bacteria_cell_diagram.svg/350px-Bacteria_cell_diagram.svg.png',
+            alternativas: [
+                'Possuem núcleo organizado.',
+                'São organismos eucariontes.',
+                'Podem ser encontradas em diversos ambientes, incluindo o corpo humano.',
+                'Realizam fotossíntese obrigatoriamente.'
+            ],
+            correta: 2
+        },
+        // Aula 10: Fungos (AE5) – dissertativa
+        {
+            tipo: "dissertativa",
+            aula: 10,
+            enunciado: 'Os fungos são organismos eucariontes, unicelulares ou pluricelulares. Descreva duas funções ecológicas importantes dos fungos no ambiente e como eles se relacionam com outros seres vivos.',
+            imagem: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Fungi_collage.jpg/400px-Fungi_collage.jpg'
+        },
+        // Aula extra (protozoários) – dissertativa
+        {
+            tipo: "dissertativa",
+            aula: 11,
+            enunciado: 'Protozoários são organismos unicelulares eucariontes. Cite dois exemplos de doenças causadas por protozoários e explique como elas podem ser prevenidas.',
+            imagem: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Paramecium.jpg/300px-Paramecium.jpg'
+        }
+    ];
+
+    // ----------------------------------------------------------------
+    // RENDERIZA QUESTÕES
+    // ----------------------------------------------------------------
+    function renderQuestoes() {
+        const container = document.getElementById('questoesContainer');
+        container.innerHTML = '';
+        questoes.forEach((q, idx) => {
+            const div = document.createElement('div');
+            div.className = 'question';
+            let html = `<div class="badge-aula">Aula ${q.aula}</div>`;
+            html += `<p><strong>Questão ${idx+1}</strong> – ${q.tipo === 'multipla' ? 'Múltipla escolha' : 'Dissertativa'}</p>`;
+            html += `<p>${q.enunciado}</p>`;
+            if (q.imagem) {
+                html += `<img src="${q.imagem}" alt="Imagem ilustrativa da questão" loading="lazy">`;
+            }
+            if (q.tipo === 'multipla') {
+                html += `<div class="alternativas" id="alternativas_${idx}">`;
+                q.alternativas.forEach((alt, i) => {
+                    html += `
+                        <label for="q${idx}_${i}" onclick="selecionarAlternativa(${idx}, ${i})">
+                            <input type="radio" name="q${idx}" id="q${idx}_${i}" value="${i}">
+                            <span>${String.fromCharCode(65 + i)} - ${alt}</span>
+                        </label>
+                    `;
+                });
+                html += `</div>`;
+            } else {
+                html += `<div class="dissertativa"><textarea id="dissertativa_${idx}" placeholder="Escreva sua resposta aqui..."></textarea></div>`;
+            }
+            div.innerHTML = html;
+            container.appendChild(div);
+        });
+    }
+
+    // ----------------------------------------------------------------
+    // FUNÇÃO PARA SELECIONAR ALTERNATIVA (efeito visual)
+    // ----------------------------------------------------------------
+    function selecionarAlternativa(questaoIndex, alternativaIndex) {
+        const container = document.getElementById(`alternativas_${questaoIndex}`);
+        if (!container) return;
+        
+        const labels = container.querySelectorAll('label');
+        labels.forEach(label => {
+            label.classList.remove('selecionada');
+        });
+        
+        const labelClicada = labels[alternativaIndex];
+        if (labelClicada) {
+            labelClicada.classList.add('selecionada');
+            const radio = labelClicada.querySelector('input[type="radio"]');
+            if (radio) {
+                radio.checked = true;
+            }
+        }
+    }
+
+    // ----------------------------------------------------------------
+    // FUNÇÕES DE CARREGAMENTO DE ALUNOS
+    // ----------------------------------------------------------------
+    function carregarNomes() {
+        const turma = document.getElementById('selectTurma').value;
+        const selectNome = document.getElementById('selectNome');
+        selectNome.innerHTML = '<option value="">Selecione um aluno</option>';
+        if (turma && alunosPorTurma[turma]) {
+            alunosPorTurma[turma].forEach(aluno => {
+                const opt = document.createElement('option');
+                opt.value = aluno.nome;
+                opt.textContent = aluno.nome;
+                selectNome.appendChild(opt);
+            });
+        }
+        document.getElementById('spanRA').textContent = '-';
+        document.getElementById('spanEmail').textContent = '-';
+    }
+
+    function carregarDadosAluno() {
+        const turma = document.getElementById('selectTurma').value;
+        const nome = document.getElementById('selectNome').value;
+        if (turma && nome) {
+            const aluno = alunosPorTurma[turma].find(a => a.nome === nome);
+            if (aluno) {
+                document.getElementById('spanRA').textContent = aluno.ra + (aluno.dig ? `-${aluno.dig}` : '');
+                document.getElementById('spanEmail').textContent = aluno.email;
+                return;
+            }
+        }
+        document.getElementById('spanRA').textContent = '-';
+        document.getElementById('spanEmail').textContent = '-';
+    }
+
+    // ----------------------------------------------------------------
+    // ENVIO PARA PLANILHA (Google Apps Script)
+    // ----------------------------------------------------------------
+    function enviarRespostas() {
+        const turma = document.getElementById('selectTurma').value;
+        const nome = document.getElementById('selectNome').value;
+        const ra = document.getElementById('spanRA').textContent;
+
+        if (!turma || !nome) {
+            alert('Por favor, selecione sua turma e nome antes de enviar.');
+            return;
+        }
+
+        const respostas = [];
+        questoes.forEach((q, idx) => {
+            if (q.tipo === 'multipla') {
+                const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+                respostas.push(selected ? selected.value : '');
+            } else {
+                const textarea = document.getElementById(`dissertativa_${idx}`);
+                respostas.push(textarea ? textarea.value : '');
+            }
+        });
+
+        const payload = {
+            turma: turma,
+            nome: nome,
+            ra: ra,
+            respostas: respostas
+        };
+
+        // ATENÇÃO: Substitua pela URL do seu Apps Script
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbw2XV0JpRsCScnA0xBuD0hLSG4bDkynJYpFQoUjFEyzCQ9pS1NQqOGPcHn5bUxwG4OC/exec';
+
+        fetch(scriptURL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        })
+        .then(() => {
+            document.getElementById('feedback').textContent = '? Respostas enviadas com sucesso! (Verifique a planilha)';
+            document.getElementById('feedback').className = 'feedback visible';
+        })
+        .catch(error => {
+            console.error('Erro:', error);
+            document.getElementById('feedback').textContent = '? Erro ao enviar. Tente novamente.';
+            document.getElementById('feedback').className = 'feedback visible';
+        });
+    }
+
+    // Inicializa
+    renderQuestoes();
+</script>
+
+<!-- ============================================================
+     APPS SCRIPT - Cole no editor de scripts da planilha
+     ============================================================
+function doPost(e) {
+  try {
+    const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    const data = JSON.parse(e.postData.contents);
+    const turma = data.turma;
+    const nome = data.nome;
+    const ra = data.ra;
+    const respostas = data.respostas;
+
+    const gabarito = [2, 1, 2, 1, 2, 1, null, 2, null, null];
+
+    const now = new Date();
+    const row = sheet.getLastRow() + 1;
+    const valores = [now, turma, nome, ra, ...respostas];
+    sheet.getRange(row, 1, 1, valores.length).setValues([valores]);
+
+    for (let i = 0; i < 7; i++) {
+      const respostaAluno = respostas[i];
+      const correta = gabarito[i];
+      if (respostaAluno !== '' && correta !== null) {
+        const cell = sheet.getRange(row, 5 + i);
+        if (parseInt(respostaAluno) === correta) {
+          cell.setBackground('#4a86e8');
+        } else {
+          cell.setBackground('#e06666');
+        }
+      }
+    }
+
+    return ContentService.createTextOutput(JSON.stringify({ success: true }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (error) {
+    return ContentService.createTextOutput(JSON.stringify({ success: false, error: error.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+-->
+</body>
+</html>
