@@ -190,6 +190,11 @@
             top: 2px;
             box-shadow: 0 2px 0 #0f3a62;
         }
+        .btn-enviar:disabled {
+            background: #7f9db3;
+            cursor: not-allowed;
+            box-shadow: 0 4px 0 #5c7box3;
+        }
         .feedback {
             margin-top: 20px;
             padding: 14px;
@@ -278,7 +283,7 @@
     <!-- QUESTÕES (geradas via JS) -->
     <div id="questoesContainer"></div>
 
-    <button class="btn-enviar" onclick="enviarRespostas()">📤 Enviar respostas</button>
+    <button class="btn-enviar" id="btnEnviar" onclick="enviarRespostas()">📤 Enviar respostas</button>
     <div id="feedback" class="feedback"></div>
     <div class="footer">As respostas serão registradas na planilha. Questões dissertativas estão indicadas.</div>
 </div>
@@ -536,12 +541,12 @@
     function selecionarAlternativa(questaoIndex, alternativaIndex) {
         const container = document.getElementById(`alternativas_${questaoIndex}`);
         if (!container) return;
-        
+
         const labels = container.querySelectorAll('label');
         labels.forEach(label => {
             label.classList.remove('selecionada');
         });
-        
+
         const labelClicada = labels[alternativaIndex];
         if (labelClicada) {
             labelClicada.classList.add('selecionada');
@@ -588,6 +593,13 @@
 
     // ================================================================
     // ENVIO PARA PLANILHA - VERSÃO CORRIGIDA
+    // Correção principal: o Content-Type "application/json" força o
+    // navegador a enviar uma requisição de preflight (OPTIONS), que o
+    // Google Apps Script não responde corretamente, fazendo o fetch
+    // falhar com erro de CORS antes mesmo do POST ser enviado.
+    // Usar "text/plain;charset=utf-8" evita o preflight (vira uma
+    // "simple request"), e o Apps Script continua lendo o corpo como
+    // JSON normalmente, pois faz o parse do texto bruto.
     // ================================================================
     function enviarRespostas() {
         const turma = document.getElementById('selectTurma').value;
@@ -621,18 +633,22 @@
             respostas: respostas
         };
 
-        // Feedback de carregamento
+        const btnEnviar = document.getElementById('btnEnviar');
         const feedback = document.getElementById('feedback');
+
+        btnEnviar.disabled = true;
         feedback.textContent = '⏳ Enviando respostas...';
         feedback.className = 'feedback visible carregando';
 
-        // ATENÇÃO: Substitua pela URL do seu Apps Script
+        // ATENÇÃO: Substitua pela URL do seu Apps Script (deploy como Web App,
+        // acesso "Qualquer pessoa", executar como "Eu")
         const scriptURL = 'https://script.google.com/macros/s/AKfycbymlrwj7-PUdvJRwKNbrfufNMzn7YZ83ZGj0TEYFoskO_6qwyyqLFfUOSWw_puWJnrE/exec';
 
         fetch(scriptURL, {
             method: 'POST',
             headers: {
-                'Content-Type': 'application/json'
+                // "text/plain" evita o preflight OPTIONS que o Apps Script não trata
+                'Content-Type': 'text/plain;charset=utf-8'
             },
             body: JSON.stringify(payload)
         })
@@ -646,16 +662,20 @@
             if (data.success) {
                 feedback.textContent = '✅ Respostas enviadas com sucesso! (Verifique a planilha)';
                 feedback.className = 'feedback visible sucesso';
+                btnEnviar.disabled = true;
+                btnEnviar.textContent = '✅ Respostas enviadas';
             } else {
                 feedback.textContent = '❌ Erro ao enviar: ' + (data.error || 'Tente novamente.');
                 feedback.className = 'feedback visible erro';
                 console.error('Erro do servidor:', data);
+                btnEnviar.disabled = false;
             }
         })
         .catch(error => {
             console.error('Erro detalhado:', error);
             feedback.textContent = '❌ Erro ao enviar. Verifique sua conexão e tente novamente.';
             feedback.className = 'feedback visible erro';
+            btnEnviar.disabled = false;
         });
     }
 
