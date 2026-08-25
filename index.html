@@ -85,13 +85,31 @@
             border-radius: 12px;
             box-shadow: 0 2px 6px rgba(0,0,0,0.03);
         }
+        /* Imagens maiores e clicáveis para ampliação */
         .question img {
             max-width: 100%;
-            max-height: 180px;
+            width: 100%;
+            max-height: 480px;
+            object-fit: contain;
             margin: 10px 0 12px;
             border-radius: 12px;
             border: 1px solid #dde3ed;
             display: block;
+            cursor: zoom-in;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            background: #f4f7fb;
+        }
+        .question img:hover {
+            transform: scale(1.01);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+        }
+        .img-hint {
+            font-size: 0.8rem;
+            color: #5c7393;
+            margin: -6px 0 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
         .question p {
             font-weight: 500;
@@ -239,10 +257,65 @@
             margin-bottom: 6px;
             font-weight: 600;
         }
+
+        /* ===== LIGHTBOX (ampliação de imagem) ===== */
+        .lightbox-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 16, 24, 0.88);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            cursor: zoom-out;
+            animation: fadeIn 0.15s ease;
+        }
+        .lightbox-overlay.visible {
+            display: flex;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .lightbox-overlay img {
+            max-width: 95vw;
+            max-height: 90vh;
+            border-radius: 14px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            cursor: default;
+            animation: zoomIn 0.15s ease;
+        }
+        @keyframes zoomIn {
+            from { transform: scale(0.92); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .lightbox-fechar {
+            position: absolute;
+            top: 18px;
+            right: 24px;
+            background: rgba(255,255,255,0.12);
+            color: white;
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            font-size: 1.4rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s ease;
+        }
+        .lightbox-fechar:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
         @media (max-width: 600px) {
             .container { padding: 16px; }
             .info-row { flex-direction: column; align-items: stretch; }
             .alternativas label { padding: 8px 12px; }
+            .question img { max-height: 320px; }
         }
     </style>
 </head>
@@ -285,7 +358,13 @@
 
     <button class="btn-enviar" id="btnEnviar" onclick="enviarRespostas()">📤 Enviar respostas</button>
     <div id="feedback" class="feedback"></div>
-    <div class="footer">As respostas serão registradas na planilha. Questões dissertativas estão indicadas.</div>
+    <div class="footer">As respostas serão registradas na planilha. Questões dissertativas estão indicadas. Clique em qualquer imagem para ampliá-la.</div>
+</div>
+
+<!-- LIGHTBOX (ampliação de imagem) -->
+<div class="lightbox-overlay" id="lightboxOverlay" onclick="fecharImagem(event)">
+    <button class="lightbox-fechar" onclick="fecharImagem(event)">&times;</button>
+    <img id="lightboxImg" src="" alt="Imagem ampliada">
 </div>
 
 <script>
@@ -514,7 +593,8 @@
             html += `<p><strong>Questão ${idx+1}</strong> – ${q.tipo === 'multipla' ? 'Múltipla escolha' : 'Dissertativa'}</p>`;
             html += `<p>${q.enunciado}</p>`;
             if (q.imagem) {
-                html += `<img src="${q.imagem}" alt="Imagem ilustrativa da questão" loading="lazy">`;
+                html += `<img src="${q.imagem}" alt="Imagem ilustrativa da questão" loading="lazy" onclick="ampliarImagem('${q.imagem}')">`;
+                html += `<div class="img-hint">🔍 Clique na imagem para ampliar</div>`;
             }
             if (q.tipo === 'multipla') {
                 html += `<div class="alternativas" id="alternativas_${idx}">`;
@@ -534,6 +614,32 @@
             container.appendChild(div);
         });
     }
+
+    // ================================================================
+    // LIGHTBOX - AMPLIAR / FECHAR IMAGEM
+    // ================================================================
+    function ampliarImagem(src) {
+        const overlay = document.getElementById('lightboxOverlay');
+        const img = document.getElementById('lightboxImg');
+        img.src = src;
+        overlay.classList.add('visible');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function fecharImagem(event) {
+        // Evita fechar quando clica na própria imagem ampliada (exceto pelo botão X, que também deve fechar)
+        if (event && event.target.id === 'lightboxImg') return;
+        const overlay = document.getElementById('lightboxOverlay');
+        overlay.classList.remove('visible');
+        document.body.style.overflow = '';
+    }
+
+    // Fecha o lightbox com a tecla ESC
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            fecharImagem();
+        }
+    });
 
     // ================================================================
     // FUNÇÃO PARA SELECIONAR ALTERNATIVA
